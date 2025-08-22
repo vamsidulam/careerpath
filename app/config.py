@@ -12,9 +12,9 @@ class Settings:
     proxycurl_api_key: Optional[str] = None
     leadmagic_api_key: Optional[str] = None
     request_timeout_seconds: int = 30
-    mongo_url: Optional[str] = None
-    mongo_db_name: str = "TWAIN"
-    extracts_db_name: str = "career_mentor"
+    mongo_url: Optional[str] = "mongodb+srv://vamsidulam11:Am5TNeH6YRnGuvLR@cluster0.4kq3vjn.mongodb.net/CareerMentor?retryWrites=true&w=majority&appName=Cluster0"
+    mongo_db_name: str = "CareerMentor"
+    extracts_db_name: str = "CareerMentor"
 
 
 def get_settings() -> Settings:
@@ -23,7 +23,7 @@ def get_settings() -> Settings:
         proxycurl_api_key=os.getenv("PROXYCURL_API_KEY"),
         leadmagic_api_key=os.getenv("LEADMAGIC_API_KEY"),
         request_timeout_seconds=int(os.getenv("REQUEST_TIMEOUT_SECONDS", "30")),
-        mongo_url=os.getenv("MONGO_URL"),
-        mongo_db_name=os.getenv("MONGO_DB_NAME", "TWAIN"),
-        extracts_db_name=os.getenv("MONGO_EXTRACTS_DB_NAME", "career_mentor"),
+        mongo_url=os.getenv("MONGO_URL") or "mongodb+srv://vamsidulam11:Am5TNeH6YRnGuvLR@cluster0.4kq3vjn.mongodb.net/CareerMentor?retryWrites=true&w=majority&appName=Cluster0",
+        mongo_db_name=os.getenv("MONGO_DB_NAME", "CareerMentor"),
+        extracts_db_name=os.getenv("MONGO_EXTRACTS_DB_NAME", "CareerMentor"),
     )

@@ -1,4 +1,4 @@
-from typing import Any, Optional, List, Dict
+from typing import Optional, List, Dict, Any
 from pydantic import BaseModel, Field, field_validator
 
 from .validators import (
@@ -9,9 +9,9 @@ from .validators import (
 
 
 class ExtractRequest(BaseModel):
-    linkedin_url: Optional[str] = Field(default=None)
-    github_url: Optional[str] = Field(default=None)
-    codechef_url: Optional[str] = Field(default=None)
+    linkedin_url: Optional[str] = None
+    github_url: Optional[str] = None
+    codechef_url: Optional[str] = None
 
     @field_validator("linkedin_url", mode="before")
     @classmethod
@@ -68,6 +68,48 @@ class CodeChefStats(BaseModel):
 
 
 class ExtractResponse(BaseModel):
-    linkedin: Optional[LinkedInProfile] = None
-    github_repos: List[GitHubRepo] = []
-    codechef: Optional[CodeChefStats] = None
+    linkedin: Optional[Dict[str, Any]] = None
+    github_repos: Optional[List[GitHubRepo]] = None
+    codechef: Optional[Dict[str, Any]] = None
+    message: str = "Profile data extracted successfully"
+    database_status: str = "Data not stored in database"
+
+
+# New Resume Schemas
+class ResumeRequest(BaseModel):
+    resume_file: str = Field(description="Google Drive link or base64 encoded resume file content")
+    file_type: str = Field(description="File type (pdf, docx, txt)")
+    candidate_name: Optional[str] = Field(default=None, description="Candidate name if known")
+    email: Optional[str] = Field(default=None, description="Candidate email if known")
+
+class ResumeLinkRequest(BaseModel):
+    drive_url: str = Field(description="Google Drive file link")
+    candidate_name: Optional[str] = Field(default=None, description="Candidate name if known")
+    email: Optional[str] = Field(default=None, description="Candidate email if known")
+
+class ResumeExtract(BaseModel):
+    candidate_name: Optional[str] = None
+    email: Optional[str] = None
+    phone: Optional[str] = None
+    location: Optional[str] = None
+    summary: Optional[str] = None
+    experience: List[Dict[str, Any]] = []
+    education: List[Dict[str, Any]] = []
+    skills: List[str] = []
+    certifications: List[str] = []
+    languages: List[str] = []
+    projects: List[Dict[str, Any]] = []
+    achievements: List[str] = []
+    file_type: str
+    extracted_at: str
+
+class ResumeResponse(BaseModel):
+    resume_data: ResumeExtract
+    message: str = "Resume extracted successfully"
+    database_status: str = "Data not stored in database"
+
+
+# Users
+class UserUpsertRequest(BaseModel):
+    email: str
+    username: str
